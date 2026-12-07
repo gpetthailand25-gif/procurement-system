@@ -210,6 +210,16 @@
   .badge.st-done{background:var(--ok);}
   .badge.st-cancelled{background:var(--cancel);}
   .badge.pending{background:var(--pending);}
+  .badge.returned{background:#dc2626;}
+  .return-box{margin-top:12px;padding:10px 14px;border-radius:var(--radius);background:#fdecec;border:1.5px solid #dc2626;font-size:13px;line-height:1.6;}
+  .return-box .rt{font-weight:800;color:#b91c1c;}
+  .panel-box.returned{background:#fdecec;border-color:#dc2626;}
+  .return-opt{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line-strong);border-radius:var(--radius);background:var(--panel);margin-bottom:8px;cursor:pointer;font-size:13.5px;}
+  .return-opt input{margin-top:4px;}
+  .return-opt b{display:block;}
+  .return-opt small{color:var(--ink-soft);}
+  .return-opt.sel{border-color:#dc2626;background:#fff5f5;}
+  .return-panel textarea{width:100%;min-height:70px;padding:9px 11px;border:1.5px solid var(--line-strong);border-radius:var(--radius);font-family:inherit;font-size:13.5px;margin-top:4px;}
   .badge-sm{
     display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;
     padding:2px 9px;border-radius:20px;letter-spacing:.01em;white-space:nowrap;color:#fff;
@@ -427,6 +437,80 @@
     .topbar .meta{text-align:left;}
     .search-wrap{max-width:none;}
   }
+
+  /* ===== cleanup: calmer, less cluttered layout ===== */
+  .app{max-width:1100px;padding:0 20px 60px;}
+  .topbar{background:var(--accent);padding:14px 22px;margin:0 -20px 14px;border-radius:0 0 12px 12px;box-shadow:none;}
+  .topbar h1{font-size:19px;}
+  .topbar .sub{display:none;}
+  .topbar .meta{font-size:11.5px;}
+  .home-btn{padding:6px 12px;font-size:12.5px;}
+  .identity-bar{background:none;border:none;padding:0 2px;margin-bottom:10px;}
+  .identity-bar .who{font-size:12.5px;}
+  .page-nav{margin-bottom:14px;}
+  .page-nav-btn{padding:8px 14px;font-size:13.5px;}
+
+  .stats{grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin-bottom:16px;}
+  .stats .stat{background:var(--panel);padding:9px 12px;border:1px solid var(--line);border-top:1px solid var(--line);border-left:3px solid var(--line-strong);box-shadow:none;}
+  .stats .stat .n{font-size:18px;}
+  .stats .stat .l{font-size:11px;margin-top:2px;}
+  .stats .stat .m{font-size:11px;margin-top:2px;font-weight:700;}
+  .stats .stat.is-new{border-left-color:var(--new);}
+  .stats .stat.is-wait{border-left-color:var(--wait);}
+  .stats .stat.is-ship{border-left-color:var(--ship);}
+  .stats .stat.is-ok{border-left-color:var(--ok);}
+  .stats .stat.is-cancel{border-left-color:var(--cancel);}
+  .stats .stat.is-money{border-left-color:var(--money);}
+  .stats .stat.is-money .n{font-size:14px;line-height:1.5;}
+
+  /* create form becomes a pop-up instead of a permanent left column */
+  .requests-layout{display:block;}
+  .requests-layout .requests-left{display:none;position:fixed;inset:0;max-height:none;background:rgba(20,20,18,.45);z-index:50;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto;}
+  .requests-layout .requests-left.open{display:flex;flex-direction:row;align-items:flex-start;justify-content:center;}
+  .search-wrap input{padding-left:38px;}
+  .requests-layout .requests-left .modal{max-width:760px;width:100%;display:block;box-shadow:0 12px 40px rgba(0,0,0,.25);border:none;}
+  .requests-layout .requests-left .modal-body{max-height:68vh;overflow-y:auto;flex:none;}
+  .requests-layout .requests-left .modal-foot{position:static;}
+  .modal-head .modal-close{margin-left:auto;}
+
+  .toolbar{margin-bottom:10px;}
+  .toolbar-row2{margin-bottom:12px;}
+  .chip{font-size:12.5px;padding:5px 12px;}
+  .btn-primary{padding:9px 18px;font-size:13.5px;box-shadow:none;}
+  .btn-ghost{padding:8px 14px;font-size:13px;}
+
+  .cards{gap:10px;}
+  .card{padding:14px 18px;border-left-width:4px;box-shadow:none;}
+  .card:hover{border-color:var(--line-strong);}
+  .card-id{font-size:11.5px;font-weight:700;}
+  .card-title{font-size:16px;margin:2px 0 0;}
+  .card-amount{font-size:16px;}
+  .card-items{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);}
+  .card-meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:8px;font-size:12.5px;color:var(--ink-soft);align-items:center;}
+  .card-meta i{font-style:normal;color:var(--ink-faint);margin-right:5px;}
+  .card-meta .ev{display:inline-flex;align-items:center;gap:5px;}
+  .card-meta .thumb{width:26px;height:26px;border-width:1px;}
+  .card-note{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+  .card-foot{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+  .badge{font-size:11.5px;padding:4px 10px;}
+  .dept-tag{background:var(--steel-soft);color:var(--steel);font-weight:700;font-size:10.5px;padding:2px 8px;}
+  .btn-sm{padding:6px 12px;font-size:12.5px;}
+  .btn-sm:disabled{color:var(--ink-faint);cursor:not-allowed;background:var(--paper);border-color:var(--line);}
+  .link-btn.danger{font-size:12px;font-weight:600;opacity:.75;}
+  .return-box{padding:8px 12px;font-size:12.5px;}
+  @media (max-width:760px){
+    .card-top{flex-direction:column;gap:6px;}
+    .card-amount,.card-amount .lbl,.card-amount .actual{text-align:left;}
+  }
+
+  /* sticky search + status filter bar */
+  .sticky-head{position:sticky;top:0;z-index:30;background:var(--paper);margin:0 -20px 10px;padding:10px 20px 2px;border-bottom:1px solid var(--line);}
+  .sticky-head .toolbar-row2{margin-bottom:10px;}
+  /* clear (x) button inside search boxes */
+  .search-wrap input{padding-right:34px;}
+  .search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border:none;border-radius:50%;background:var(--cancel-soft);color:var(--cancel-dark);font-size:14px;line-height:1;cursor:pointer;display:none;padding:0;}
+  .search-clear:hover{background:var(--accent);color:#fff;}
+  .search-wrap.has-text .search-clear{display:block;}
 </style>
 </head>
 <body>
@@ -471,6 +555,7 @@
             <h2 id="formTitle">สร้างใบขอซื้อใหม่</h2>
             <div class="modal-sub" id="formSub"></div>
           </div>
+          <button class="modal-close" id="closeFormBtn" aria-label="ปิด">×</button>
         </div>
         <div class="modal-body">
           <div class="form-row">
@@ -512,6 +597,8 @@
             <textarea id="reqNote" placeholder="รายละเอียดเพิ่มเติม (ถ้ามี)"></textarea>
           </div>
 
+          <div id="returnNoticeRow" style="display:none;margin-bottom:14px;"></div>
+
           <div class="form-row" id="editMessageRow" style="display:none;">
             <label for="reqEditMessage">เหตุผล / รายละเอียดที่ขอแก้ไข</label>
             <textarea id="reqEditMessage" placeholder="อธิบายสิ่งที่ต้องการแก้ไข เพื่อให้ฝ่ายจัดซื้อพิจารณา"></textarea>
@@ -528,20 +615,22 @@
           </div>
         </div>
         <div class="modal-foot">
-          <button class="btn-ghost" id="cancelFormBtn">ยกเลิก / เริ่มใบใหม่</button>
+          <button class="btn-ghost" id="cancelFormBtn">ล้างฟอร์ม / ยกเลิก</button>
           <button class="btn-primary" id="saveFormBtn">บันทึกใบขอซื้อ</button>
         </div>
       </div>
     </div><!-- /requests-left -->
 
     <div class="requests-right">
+      <div class="sticky-head" id="stickyHead">
       <div class="toolbar">
         <div class="search-wrap">
           <span class="ic">🔎</span>
           <input type="text" id="searchInput" placeholder="ค้นหา: เลขที่ PR, ชื่อรายการ, แผนก, ผู้ขอซื้อ..." autocomplete="off">
         </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-ghost" id="exportExcelBtn">⬇ ส่งออก Excel</button>
+          <button class="btn-primary" id="newPrBtn">+ สร้างใบขอซื้อใหม่</button>
         </div>
       </div>
       <div class="toolbar-row2">
@@ -552,15 +641,18 @@
           <span class="chip" data-filter="shipping">อยู่ระหว่างจัดส่ง</span>
           <span class="chip" data-filter="done">รับสินค้าเรียบร้อย</span>
           <span class="chip" data-filter="cancelled">ยกเลิก</span>
+          <span class="chip" data-filter="returned">↩ ถูกตีกลับ</span>
         </div>
       </div>
+
+      </div><!-- /sticky-head -->
 
       <div class="cards" id="cardList"></div>
       <div id="loadMoreWrap" style="text-align:center;margin:16px 0;"></div>
       <div id="emptyState" class="empty" style="display:none;">
         <div class="big">📋</div>
         <div style="font-weight:700;color:var(--ink-soft);margin-bottom:4px;" id="emptyTitle">ยังไม่มีใบขอซื้อ</div>
-        <div style="font-size:13px;" id="emptySub">กรอกแบบฟอร์มด้านซ้ายเพื่อสร้างใบขอซื้อใหม่</div>
+        <div style="font-size:13px;" id="emptySub">กดปุ่ม "+ สร้างใบขอซื้อใหม่" เพื่อเริ่มต้น</div>
       </div>
     </div><!-- /requests-right -->
 
@@ -759,7 +851,8 @@
     receiptTargetId: null,
     receiptImgs: [],
     detailTargetId: null,
-    detailDraftItems: []    // working copy for purchasing actual-qty/amount entry
+    detailDraftItems: [],   // working copy for purchasing actual-qty/amount entry
+    returnDraft: { open: false, type: "revise", reason: "" }
   };
 
   // ---------- PR id generation: PRyymmdd-NNN, atomic per-day counter in Firestore ----------
@@ -932,7 +1025,7 @@
   function loadRequests(){
     loadIdentity();
     applyRoleUI();
-    openFormModal("create", null);
+    fillForm("create", null);
     startRealtimeSync();
   }
 
@@ -1094,12 +1187,12 @@
     var shippingAmount = computeStatusAmountTotal("shipping");
     document.getElementById("statsRow").innerHTML =
       '<div class="stat is-new"><div class="n">' + state.requests.length + (state.hasMore ? '+' : '') + '</div><div class="l">ใบขอซื้อทั้งหมด</div></div>' +
-      '<div class="stat is-new"><div class="n">' + (stats.new||0) + '</div><div class="l">รายการที่ได้รับแล้ว</div></div>' +
-      '<div class="stat is-wait"><div class="n">' + (stats.processing||0) + '</div><div class="l">รายการที่กำลังดำเนินการ</div><div class="m">' + fmtMoney(processingAmount) + '</div></div>' +
-      '<div class="stat is-ship"><div class="n">' + (stats.shipping||0) + '</div><div class="l">รายการที่กำลังจัดส่ง</div><div class="m">' + fmtMoney(shippingAmount) + '</div></div>' +
-      '<div class="stat is-ok"><div class="n">' + (stats.done||0) + '</div><div class="l">รายการที่รับแล้ว</div></div>' +
-      '<div class="stat is-cancel"><div class="n">' + (stats.cancelled||0) + '</div><div class="l">รายการที่ยกเลิก</div></div>' +
-      '<div class="stat is-money"><div class="n">' + fmtMoney(receivedTotal) + '</div><div class="l">ยอดรับสินค้าจริงรวม</div></div>';
+      '<div class="stat is-new"><div class="n">' + (stats.new||0) + '</div><div class="l">ได้รับใบขอซื้อแล้ว</div></div>' +
+      '<div class="stat is-wait"><div class="n">' + (stats.processing||0) + '</div><div class="l">กำลังดำเนินการ</div><div class="m">' + fmtMoney(processingAmount) + '</div></div>' +
+      '<div class="stat is-ship"><div class="n">' + (stats.shipping||0) + '</div><div class="l">กำลังจัดส่ง</div><div class="m">' + fmtMoney(shippingAmount) + '</div></div>' +
+      '<div class="stat is-ok"><div class="n">' + (stats.done||0) + '</div><div class="l">รับสินค้าแล้ว</div></div>' +
+      '<div class="stat is-cancel"><div class="n">' + (stats.cancelled||0) + '</div><div class="l">ยกเลิก</div></div>' +
+      '<div class="stat is-money"><div class="n">' + fmtMoney(receivedTotal) + '</div><div class="l">ยอดรับจริงรวม</div></div>';
   }
 
   // ---------- filtering / search ----------
@@ -1118,7 +1211,7 @@
     renderStats();
     var list = state.requests.slice().sort(function(a,b){ return b.createdAt - a.createdAt; });
     if(state.filter !== "all"){
-      list = list.filter(function(r){ return (r.items||[]).some(function(it){ return it.status === state.filter; }); });
+      list = list.filter(function(r){ return state.filter === "returned" ? !!r.returned : (r.items||[]).some(function(it){ return it.status === state.filter; }); });
     }
     if(state.search){
       list = list.filter(function(r){ return matchesSearch(r, state.search); });
@@ -1135,6 +1228,18 @@
     empty.style.display = "none";
     container.innerHTML = list.map(renderCard).join("");
     bindCardEvents();
+  }
+
+  var RETURN_TYPES = {
+    revise:   { label: "ตีกลับ: ให้แก้ไขรายละเอียดใหม่", short: "ให้ผู้ขอซื้อกลับไปแก้ไข/ใส่รายละเอียดใหม่" },
+    approval: { label: "ตีกลับ: ให้ขออนุมัติจากผู้บริหารก่อน", short: "ให้ขออนุมัติจากผู้บริหารก่อน แล้วแนบหลักฐานการอนุมัติ" }
+  };
+  function returnBoxHtml(r){
+    if(!r.returned) return "";
+    var t = RETURN_TYPES[r.returned.type] || RETURN_TYPES.revise;
+    return '<div class="return-box"><div class="rt">↩ ' + t.label + '</div>' +
+      (r.returned.reason ? '<div>เหตุผล: ' + escapeHtml(r.returned.reason) + '</div>' : '') +
+      '<div style="color:var(--ink-soft);font-size:12px;">โดย ' + escapeHtml(r.returned.by || "ฝ่ายจัดซื้อ") + ' เมื่อ ' + fmtDateTime(r.returned.at) + '</div></div>';
   }
 
   function renderCard(r){
@@ -1161,31 +1266,42 @@
     }).join("");
     if(!itemLines) itemLines = '<span class="muted">ไม่มีรายการ</span>';
 
-    var approvalThumbs = (r.approvalImgs||[]).slice(0,4).map(function(src, i){
+    var approvalThumbs = (r.approvalImgs||[]).slice(0,3).map(function(src, i){
       return '<img class="thumb" loading="lazy" decoding="async" src="' + src + '" data-lightbox="1" alt="หลักฐานการอนุมัติ ' + (i+1) + '">';
     }).join("");
-    if(!approvalThumbs) approvalThumbs = '<div class="thumb-empty">—</div>';
 
-    var receiptThumbs = (r.receiptImgs||[]).slice(0,4).map(function(src, i){
+    var receiptThumbs = (r.receiptImgs||[]).slice(0,3).map(function(src, i){
       return '<img class="thumb" loading="lazy" decoding="async" src="' + src + '" data-lightbox="1" alt="หลักฐานการรับสินค้า ' + (i+1) + '">';
     }).join("");
-    if(!receiptThumbs) receiptThumbs = '<div class="thumb-empty">—</div>';
 
     var pendingBadge = r.pendingEdit ? '<span class="badge pending"><span class="dot"></span>มีคำขอแก้ไขรอตรวจสอบ</span>' : "";
+    if(r.returned) pendingBadge += '<span class="badge returned"><span class="dot"></span>' + (r.returned.type === "approval" ? "ตีกลับ: รอขออนุมัติผู้บริหาร" : "ตีกลับ: รอแก้ไขรายละเอียด") + '</span>';
 
     var actions;
     if(state.role === "purchasing"){
       actions =
-        '<button class="link-btn" data-action="open-detail" data-id="' + r.id + '">เปิดดูรายละเอียด / จัดซื้อ</button>' +
+        '<button class="btn-sm" data-action="open-detail" data-id="' + r.id + '">เปิดดู / จัดซื้อ</button>' +
         '<button class="link-btn danger" data-action="delete" data-id="' + r.id + '">ลบ</button>';
     }else{
       var editBtn = r.pendingEdit
-        ? '<button class="link-btn" disabled>รอการอนุมัติแก้ไข</button>'
-        : '<button class="link-btn" data-action="request-edit" data-id="' + r.id + '">ขอแก้ไข</button>';
+        ? '<button class="btn-sm" disabled>รอการอนุมัติแก้ไข</button>'
+        : '<button class="btn-sm" data-action="request-edit" data-id="' + r.id + '">ขอแก้ไข</button>';
+      var resubmitBtn = r.returned
+        ? '<button class="btn-sm btn-reject" style="background:#dc2626;border-color:#dc2626;" data-action="resubmit" data-id="' + r.id + '">' + (r.returned.type === "approval" ? "แนบหลักฐานอนุมัติ & ส่งใหม่" : "แก้ไขแล้วส่งใหม่") + '</button>'
+        : '';
       actions =
-        '<button class="link-btn" data-action="open-detail" data-id="' + r.id + '">ดูรายละเอียด</button>' +
-        editBtn;
+        '<button class="btn-sm" data-action="open-detail" data-id="' + r.id + '">ดูรายละเอียด</button>' +
+        resubmitBtn + editBtn;
     }
+
+    var metaParts = [
+      '<span><i>ผู้ขอซื้อ</i>' + (r.requester ? escapeHtml(r.requester) : '-') + '</span>',
+      '<span><i>ใช้ที่</i>' + (r.location ? escapeHtml(r.location) : '-') + '</span>',
+      '<span><i>ผู้รับผิดชอบ</i>' + (r.owner ? escapeHtml(r.owner) : '-') + '</span>',
+      '<span><i>ต้องการใช้</i>' + fmtDate(r.needDate) + '</span>'
+    ];
+    if((r.approvalImgs||[]).length) metaParts.push('<span class="ev"><i>หลักฐานอนุมัติ</i>' + approvalThumbs + '</span>');
+    if((r.receiptImgs||[]).length) metaParts.push('<span class="ev"><i>หลักฐานรับสินค้า</i>' + receiptThumbs + '</span>');
 
     return (
       '<div class="card ' + st.cls + '" data-id="' + r.id + '">' +
@@ -1198,18 +1314,10 @@
             (hasActual ? '<span class="actual">จริง: ' + fmtMoney(actualTotal(r)) + '</span>' : '') +
           '</div>' +
         '</div>' +
-
-        '<div class="card-grid">' +
-          '<div class="kv" style="grid-column:span 2;"><div class="k">รายการ (แผนก)</div><div class="item-line-list">' + itemLines + '</div></div>' +
-          '<div class="kv"><div class="k">ใช้ที่ไหน</div><div class="v">' + (r.location ? escapeHtml(r.location) : '<span class="muted">ไม่ระบุ</span>') + '</div></div>' +
-          '<div class="kv"><div class="k">ผู้รับผิดชอบ</div><div class="v">' + (r.owner ? escapeHtml(r.owner) : '<span class="muted">ไม่ระบุ</span>') + '</div></div>' +
-          '<div class="kv"><div class="k">ผู้ขอซื้อ</div><div class="v">' + (r.requester ? escapeHtml(r.requester) : '<span class="muted">ไม่ระบุ</span>') + '</div></div>' +
-          '<div class="kv"><div class="k">วันที่ต้องการใช้</div><div class="v">' + fmtDate(r.needDate) + '</div></div>' +
-          '<div class="kv"><div class="k">หมายเหตุ</div><div class="v">' + (r.note ? escapeHtml(truncateText(r.note, 100)) : '<span class="muted">-</span>') + '</div></div>' +
-          '<div class="kv"><div class="k">หลักฐานอนุมัติ</div><div class="thumbs">' + approvalThumbs + '</div></div>' +
-          '<div class="kv"><div class="k">หลักฐานรับสินค้า</div><div class="thumbs">' + receiptThumbs + '</div></div>' +
-        '</div>' +
-
+        '<div class="card-items item-line-list">' + itemLines + '</div>' +
+        '<div class="card-meta">' + metaParts.join("") + '</div>' +
+        (r.note ? '<div class="card-note"><i style="font-style:normal;color:var(--ink-faint);">หมายเหตุ</i> ' + escapeHtml(truncateText(r.note, 120)) + '</div>' : '') +
+        returnBoxHtml(r) +
         '<div class="card-foot">' +
           '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">' +
             '<span class="badge ' + st.cls + '"><span class="dot"></span>ภาพรวม: ' + st.label + '</span>' +
@@ -1232,6 +1340,9 @@
     });
     document.querySelectorAll('[data-action="open-detail"]').forEach(function(btn){
       btn.onclick = function(){ openDetailModal(btn.getAttribute("data-id")); };
+    });
+    document.querySelectorAll('[data-action="resubmit"]').forEach(function(btn){
+      btn.onclick = function(){ openFormModal("resubmit", btn.getAttribute("data-id")); };
     });
     document.querySelectorAll('[data-action="request-edit"]').forEach(function(btn){
       btn.onclick = function(){ openFormModal("edit-request", btn.getAttribute("data-id")); };
@@ -1256,6 +1367,24 @@
   document.getElementById("searchInput").addEventListener("input", function(e){
     state.search = e.target.value.trim();
     render();
+  });
+
+  // ---------- search clear (x) buttons ----------
+  document.querySelectorAll(".search-wrap").forEach(function(wrap){
+    var inp = wrap.querySelector("input");
+    if(!inp) return;
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "search-clear"; btn.textContent = "×";
+    btn.setAttribute("aria-label", "ล้างคำค้นหา"); btn.title = "ล้างคำค้นหา";
+    wrap.appendChild(btn);
+    function sync(){ wrap.classList.toggle("has-text", inp.value.length > 0); }
+    inp.addEventListener("input", sync);
+    btn.onclick = function(){
+      inp.value = "";
+      inp.dispatchEvent(new Event("input", {bubbles:true}));
+      inp.focus();
+    };
+    sync();
   });
 
   // ---------- items (create / edit form) ----------
@@ -1410,13 +1539,21 @@
   }
 
   // ---------- create / edit form modal ----------
-  function openFormModal(mode, targetId){
+  function fillForm(mode, targetId){
     state.formMode = mode;
     state.formTargetId = targetId || null;
     var record = targetId ? state.requests.find(function(x){ return x.id === targetId; }) : null;
 
     document.getElementById("editMessageRow").style.display = (mode === "edit-request") ? "block" : "none";
     document.getElementById("reqEditMessage").value = "";
+    var noticeEl = document.getElementById("returnNoticeRow");
+    if(mode === "resubmit" && record && record.returned){
+      noticeEl.innerHTML = returnBoxHtml(record).replace('class="return-box"', 'class="return-box" style="margin-top:0;"') +
+        (record.returned.type === "approval" ? '<div style="font-size:12.5px;margin-top:6px;color:#b91c1c;font-weight:700;">* ต้องแนบรูปหลักฐานการอนุมัติจากผู้บริหารอย่างน้อย 1 รูปก่อนส่งใหม่</div>' : '');
+      noticeEl.style.display = "block";
+    }else{
+      noticeEl.innerHTML = ""; noticeEl.style.display = "none";
+    }
 
     if(mode === "create"){
       document.getElementById("formTitle").textContent = "สร้างใบขอซื้อใหม่";
@@ -1431,9 +1568,9 @@
       document.getElementById("reqOwner").value = "";
       document.getElementById("reqNote").value = "";
     }else if(record){
-      document.getElementById("formTitle").textContent = (mode === "edit-direct") ? "แก้ไขใบขอซื้อ" : "ขอแก้ไขใบขอซื้อ";
+      document.getElementById("formTitle").textContent = (mode === "resubmit") ? "แก้ไขและส่งใบขอซื้อใหม่" : (mode === "edit-direct") ? "แก้ไขใบขอซื้อ" : "ขอแก้ไขใบขอซื้อ";
       document.getElementById("formSub").textContent = record.id;
-      document.getElementById("saveFormBtn").textContent = (mode === "edit-direct") ? "บันทึกการแก้ไข" : "ส่งคำขอแก้ไข";
+      document.getElementById("saveFormBtn").textContent = (mode === "resubmit") ? "ส่งใบขอซื้อใหม่" : (mode === "edit-direct") ? "บันทึกการแก้ไข" : "ส่งคำขอแก้ไข";
       state.newItems = (record.items||[]).map(function(it){
         return { name: it.name, department: it.department || "", qty: it.qty, unit: it.unit, amount: it.amount,
                   photos: (it.photos||[]).slice(), actualQty: it.actualQty, actualAmount: it.actualAmount };
@@ -1451,14 +1588,28 @@
     renderPreview("approvalPreview", state.newApprovalImgs);
     // form is now an always-visible panel (left column) instead of a modal overlay;
     // when opened for editing, scroll it into view so the person notices it changed
-    if(mode !== "create"){
-      document.querySelector(".requests-left").scrollIntoView({behavior:"smooth", block:"start"});
-    }
+  }
+  function showFormOverlay(){ document.querySelector(".requests-left").classList.add("open"); }
+  function hideFormOverlay(){ document.querySelector(".requests-left").classList.remove("open"); }
+  function openFormModal(mode, targetId){
+    fillForm(mode, targetId);
+    showFormOverlay();
   }
   function closeFormModal(){
-    openFormModal("create", null);
+    fillForm("create", null);
+    hideFormOverlay();
   }
   document.getElementById("cancelFormBtn").onclick = closeFormModal;
+  // close without discarding the draft
+  document.getElementById("closeFormBtn").onclick = hideFormOverlay;
+  document.querySelector(".requests-left").addEventListener("mousedown", function(e){
+    if(e.target === this) hideFormOverlay();
+  });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") hideFormOverlay(); });
+  document.getElementById("newPrBtn").onclick = function(){
+    if(state.formMode !== "create") fillForm("create", null);
+    showFormOverlay();
+  };
 
   document.getElementById("saveFormBtn").onclick = async function(){
     var title = document.getElementById("reqTitle").value.trim();
@@ -1523,6 +1674,29 @@
       closeFormModal();
       renderDetailBody(rec);
       toast("บันทึกการแก้ไขแล้ว");
+
+    }else if(state.formMode === "resubmit"){
+      var rec3 = state.requests.find(function(x){ return x.id === state.formTargetId; });
+      if(!rec3){ closeFormModal(); return; }
+      if(rec3.returned && rec3.returned.type === "approval"){
+        var oldImgs = rec3.approvalImgs || [];
+        var hasNewImg = state.newApprovalImgs.some(function(img){ return oldImgs.indexOf(img) === -1; });
+        if(!hasNewImg){ toast("กรุณาแนบรูปหลักฐานการอนุมัติจากผู้บริหารก่อนส่งใหม่"); return; }
+      }
+      rec3.title = title || cleanItems[0].name;
+      rec3.requester = requester;
+      rec3.needDate = needDate;
+      rec3.location = location;
+      rec3.owner = owner;
+      rec3.note = note;
+      rec3.approvalImgs = state.newApprovalImgs.slice();
+      rec3.items = mergeItemsPreservingActuals(rec3.items, cleanItems);
+      if(!Array.isArray(rec3.returnHistory)) rec3.returnHistory = [];
+      if(rec3.returned) rec3.returnHistory.push(Object.assign({}, rec3.returned, { resubmittedAt: Date.now() }));
+      rec3.returned = null;
+      await saveRequestDoc(rec3);
+      closeFormModal();
+      toast("ส่งใบขอซื้อใหม่แล้ว รอฝ่ายจัดซื้อตรวจสอบอีกครั้ง");
 
     }else if(state.formMode === "edit-request"){
       var rec2 = state.requests.find(function(x){ return x.id === state.formTargetId; });
@@ -1901,6 +2075,7 @@
   // ---------- detail modal ----------
   function openDetailModal(id){
     state.detailTargetId = id;
+    state.returnDraft = { open:false, type:"revise", reason:"" };
     var r = state.requests.find(function(x){ return x.id === id; });
     if(!r) return;
     state.detailDraftItems = (r.items||[]).map(function(it){
@@ -2099,7 +2274,29 @@
         '</div>';
     }
 
-    document.getElementById("detailBody").innerHTML = infoGrid + itemsSection + evidenceSection + statusSection + pendingSection;
+    var returnSection = "";
+    if(r.returned){
+      returnSection =
+        '<div class="detail-section"><div class="detail-section-title">สถานะการตีกลับ</div>' +
+        '<div class="panel-box returned">' + returnBoxHtml(r).replace('class="return-box"', 'class="return-box" style="margin:0;border:none;background:transparent;padding:0;"') +
+        (isPurchasing
+          ? '<div class="pending-actions"><button class="btn-sm" id="cancelReturnBtn">ยกเลิกการตีกลับ</button></div>'
+          : '<div class="pending-actions"><button class="btn-sm btn-reject" id="detailResubmitBtn2">' + (r.returned.type === "approval" ? "แนบหลักฐานอนุมัติ & ส่งใหม่" : "แก้ไขแล้วส่งใหม่") + '</button></div>') +
+        '</div></div>';
+    }else if(isPurchasing && state.returnDraft.open){
+      var rd = state.returnDraft;
+      returnSection =
+        '<div class="detail-section"><div class="detail-section-title">ตีกลับใบขอซื้อ</div>' +
+        '<div class="panel-box returned return-panel">' +
+          '<label class="return-opt' + (rd.type === "revise" ? ' sel' : '') + '"><input type="radio" name="returnType" value="revise"' + (rd.type === "revise" ? ' checked' : '') + '><span><b>ให้แก้ไขรายละเอียดใหม่</b><small>ผู้ขอซื้อกลับไปแก้ข้อมูลในใบขอซื้อแล้วส่งใหม่</small></span></label>' +
+          '<label class="return-opt' + (rd.type === "approval" ? ' sel' : '') + '"><input type="radio" name="returnType" value="approval"' + (rd.type === "approval" ? ' checked' : '') + '><span><b>ให้ขออนุมัติจากผู้บริหารก่อน</b><small>ผู้ขอซื้อต้องแนบหลักฐานการอนุมัติจากผู้บริหาร แล้วจึงส่งใหม่ได้</small></span></label>' +
+          '<div class="k" style="margin-top:8px;">เหตุผล / สิ่งที่ต้องแก้ <span style="color:#dc2626;">*</span></div>' +
+          '<textarea id="returnReasonInput" placeholder="เช่น ระบุสเปกไม่ครบ / ยอดเกินวงเงิน ต้องให้ผู้บริหารอนุมัติ">' + escapeHtml(rd.reason) + '</textarea>' +
+          '<div class="pending-actions"><button class="btn-sm btn-reject" id="confirmReturnBtn">ยืนยันตีกลับ</button><button class="btn-sm" id="cancelReturnDraftBtn">ยกเลิก</button></div>' +
+        '</div></div>';
+    }
+    // show the return banner right at the top so it is the first thing seen
+    document.getElementById("detailBody").innerHTML = (r.returned ? returnSection : "") + infoGrid + itemsSection + evidenceSection + statusSection + pendingSection + (r.returned ? "" : returnSection);
 
     // footer actions
     var footHtml = "";
@@ -2108,10 +2305,12 @@
         '<button class="btn-ghost" id="detailExportPdfBtn">🖨️ พิมพ์ / บันทึก PDF</button>' +
         '<button class="btn-ghost" id="detailAttachReceiptBtn">แนบหลักฐานการรับสินค้า</button>' +
         '<button class="btn-ghost" id="detailEditDirectBtn">แก้ไขข้อมูล</button>' +
+        (r.returned ? '' : '<button class="btn-reject btn-sm" id="detailReturnBtn" style="padding:10px 16px;">↩ ตีกลับ (Reject)</button>') +
         '<button class="btn-primary" id="closeDetailFootBtn">ปิด</button>';
     }else{
       footHtml =
         '<button class="btn-ghost" id="detailExportPdfBtn">🖨️ พิมพ์ / บันทึก PDF</button>' +
+        (r.returned ? '<button class="btn-reject btn-sm" id="detailResubmitBtn" style="padding:10px 16px;">แก้ไขแล้วส่งใหม่</button>' : '') +
         (r.pendingEdit ? '' : '<button class="btn-ghost" id="detailRequestEditBtn">ขอแก้ไข</button>') +
         '<button class="btn-primary" id="closeDetailFootBtn">ปิด</button>';
     }
@@ -2235,6 +2434,46 @@
     var requestEditBtn = document.getElementById("detailRequestEditBtn");
     if(requestEditBtn) requestEditBtn.onclick = function(){ closeDetailModal(); openFormModal("edit-request", r.id); };
 
+    var retBtn = document.getElementById("detailReturnBtn");
+    if(retBtn) retBtn.onclick = function(){
+      state.returnDraft = { open: true, type: "revise", reason: "" };
+      renderDetailBody(r);
+      var el = document.getElementById("returnReasonInput"); if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+    };
+    document.querySelectorAll('input[name="returnType"]').forEach(function(rad){
+      rad.onchange = function(){
+        state.returnDraft.reason = (document.getElementById("returnReasonInput")||{}).value || "";
+        state.returnDraft.type = rad.value;
+        renderDetailBody(r);
+      };
+    });
+    var retReason = document.getElementById("returnReasonInput");
+    if(retReason) retReason.oninput = function(){ state.returnDraft.reason = retReason.value; };
+    var cancelDraft = document.getElementById("cancelReturnDraftBtn");
+    if(cancelDraft) cancelDraft.onclick = function(){ state.returnDraft = { open:false, type:"revise", reason:"" }; renderDetailBody(r); };
+    var confirmRet = document.getElementById("confirmReturnBtn");
+    if(confirmRet) confirmRet.onclick = async function(){
+      var reason = (state.returnDraft.reason || "").trim();
+      if(!reason){ toast("กรุณาระบุเหตุผลที่ตีกลับ"); return; }
+      r.returned = { type: state.returnDraft.type, reason: reason, by: state.identityEmail || "ฝ่ายจัดซื้อ", at: Date.now() };
+      state.returnDraft = { open:false, type:"revise", reason:"" };
+      await saveRequestDoc(r);
+      renderDetailBody(r);
+      toast("ตีกลับใบขอซื้อแล้ว");
+    };
+    var cancelRet = document.getElementById("cancelReturnBtn");
+    if(cancelRet) cancelRet.onclick = async function(){
+      if(!confirm("ยกเลิกการตีกลับใบขอซื้อนี้?")) return;
+      r.returned = null;
+      await saveRequestDoc(r);
+      renderDetailBody(r);
+      toast("ยกเลิกการตีกลับแล้ว");
+    };
+    ["detailResubmitBtn","detailResubmitBtn2"].forEach(function(id){
+      var b = document.getElementById(id);
+      if(b) b.onclick = function(){ closeDetailModal(); openFormModal("resubmit", r.id); };
+    });
+
     var approveBtn = document.getElementById("approveEditBtn");
     if(approveBtn){
       approveBtn.onclick = async function(){
@@ -2345,7 +2584,7 @@
   function getVisibleList(){
     var list = state.requests.slice().sort(function(a,b){ return b.createdAt - a.createdAt; });
     if(state.filter !== "all"){
-      list = list.filter(function(r){ return (r.items||[]).some(function(it){ return it.status === state.filter; }); });
+      list = list.filter(function(r){ return state.filter === "returned" ? !!r.returned : (r.items||[]).some(function(it){ return it.status === state.filter; }); });
     }
     if(state.search){
       list = list.filter(function(r){ return matchesSearch(r, state.search); });
