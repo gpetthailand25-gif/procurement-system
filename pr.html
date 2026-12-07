@@ -1209,7 +1209,13 @@
 
   function render(){
     renderStats();
-    var list = state.requests.slice().sort(function(a,b){ return b.createdAt - a.createdAt; });
+    // ใบที่ถูกตีกลับขึ้นก่อน (ตีกลับล่าสุดอยู่บนสุด) ที่เหลือเรียงตามวันที่สร้างล่าสุด
+    var list = state.requests.slice().sort(function(a,b){
+      var ar = a.returned ? 1 : 0, br = b.returned ? 1 : 0;
+      if(ar !== br) return br - ar;
+      if(ar && br) return (b.returned.at || 0) - (a.returned.at || 0);
+      return b.createdAt - a.createdAt;
+    });
     if(state.filter !== "all"){
       list = list.filter(function(r){ return state.filter === "returned" ? !!r.returned : (r.items||[]).some(function(it){ return it.status === state.filter; }); });
     }
